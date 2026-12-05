@@ -143,8 +143,8 @@ func TestTaskMarksIndependentIntegration(t *testing.T) {
 	}
 }
 
-// В матче на один раунд рейтинг меняется вдвое слабее, чем в матче из нескольких.
-func TestSingleRoundHalfMmrIntegration(t *testing.T) {
+// Число раундов не влияет на то, насколько меняется рейтинг.
+func TestSingleRoundFullMmrIntegration(t *testing.T) {
 	url := os.Getenv("UR_TEST_DB")
 	if url == "" {
 		t.Skip("UR_TEST_DB не задан")
@@ -205,7 +205,7 @@ func TestSingleRoundHalfMmrIntegration(t *testing.T) {
 	}
 
 	full, single := gain(2), gain(1)
-	if full <= 0 || single*2 != full {
-		t.Errorf("выигрыш за матч из двух раундов %d, за один раунд %d - ждём ровно вдвое меньше", full, single)
+	if full <= 0 || single != full {
+		t.Errorf("выигрыш за матч из двух раундов %d, за один раунд %d - ждём поровну", full, single)
 	}
 }

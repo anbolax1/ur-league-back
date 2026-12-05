@@ -52,7 +52,7 @@ func (s *Store) CreateTournament(ctx context.Context, t models.Tournament) (mode
 	if t.Status == "" {
 		t.Status = "upcoming"
 	}
-	// Обычный матч - два раунда и больше: матч на один раунд двигает рейтинг слабее (matchRule), его задают явно.
+	// Обычный матч - два раунда, другое число задают явно.
 	if t.TotalRounds < 1 {
 		t.TotalRounds = 2
 	}

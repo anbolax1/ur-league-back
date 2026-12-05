@@ -89,9 +89,8 @@ func (s *Store) Matchup(ctx context.Context, tournamentID string) (models.Matchu
 			// Жетон ×2 удваивает и выигрыш, и проигрыш своей стороны, соперника не трогает.
 			mult := max(t.RatingMultiplier, 1)
 			ta, tb := sideTokenMult(a), sideTokenMult(b)
-			k := matchRule(rule, t.TotalRounds).K
-			ga := eloWinMagnitude(a.Mmr, b.Mmr, mult, t.Games, k)
-			gb := eloWinMagnitude(b.Mmr, a.Mmr, mult, t.Games, k)
+			ga := eloWinMagnitude(a.Mmr, b.Mmr, mult, t.Games, rule.K)
+			gb := eloWinMagnitude(b.Mmr, a.Mmr, mult, t.Games, rule.K)
 			a.WinGain, b.LossDrop = ga*ta, ga*tb
 			b.WinGain, a.LossDrop = gb*tb, gb*ta
 		}

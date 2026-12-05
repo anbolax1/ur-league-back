@@ -37,7 +37,6 @@ const (
 )
 
 // MatchRounds - сколько раундов будет в новом матче: у шоу-матча всегда три, обычный - один, два или три.
-// Матч на один раунд двигает рейтинг вдвое слабее (matchRule).
 func MatchRounds(format string, rounds int) int {
 	switch {
 	case format == FormatShow || rounds == 3:
