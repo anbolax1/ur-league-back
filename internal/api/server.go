@@ -94,6 +94,7 @@ func (s *Server) Router() http.Handler {
 		r.Get("/overlay/layout", s.handleGetOverlayLayout)
 		r.Get("/overlay/preset/{key}", s.handleGetOverlayPreset) // раскладка для ссылки /overlay/<slug> в OBS
 		r.Get("/ws/overlay", s.handleOverlayWS)
+		r.Get("/duel", s.handleGetDuel) // ручное табло дуэли для OBS (/overlay/duel)
 		r.Get("/highlights", s.handleListHighlights)
 		r.Get("/media/*", s.handleServeMedia)
 		r.Get("/news", s.handleListNews)
@@ -217,6 +218,7 @@ func (s *Server) Router() http.Handler {
 			r.Delete("/news/{id}/image", s.handleDeleteNewsImage)
 
 			// Сцены оверлея (в коде - пресеты): у каждой своя ссылка для OBS, выбранную показывает /overlay.
+			r.Put("/duel", s.handlePutDuel)
 			r.Put("/overlay/active", s.handleSetActiveOverlayScene)
 			r.Get("/overlay/presets", s.handleListOverlayPresets)
 			r.Post("/overlay/presets", s.handleCreateOverlayPreset)
